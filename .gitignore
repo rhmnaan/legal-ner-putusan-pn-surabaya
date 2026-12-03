@@ -11,3 +11,6 @@ output/*/model-last/
 # file lokal
 .claude/
 data_pnsby_log.txt
+
+# zip model untuk GitHub Release (diupload manual, bukan lewat git)
+release/

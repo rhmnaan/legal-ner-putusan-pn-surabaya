@@ -1,4 +1,12 @@
-spacy
+# Dipakai Streamlit Cloud (CPU). PyTorch versi CPU supaya ringan (tanpa CUDA).
+# Untuk training di laptop dengan GPU, pakai requirements_modif.txt.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+spacy==3.8.18
+spacy-transformers==1.3.9
+transformers==4.49.0
+pandas
+requests
+streamlit
 bs4
 urllib3
-spacy-transformers

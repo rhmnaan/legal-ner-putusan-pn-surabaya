@@ -19,12 +19,57 @@ from spacy.tokens import Doc
 from demo_visualisasi import DUMMY, LABELS
 
 DEFAULT_MODEL = "output/indobert_pnsby/model-best"
+# Model (±460 MB) terlalu besar untuk git, jadi disimpan sebagai aset GitHub Release.
+# Bisa diganti lewat environment variable / Streamlit secrets bernama MODEL_URL.
+MODEL_URL = ("https://github.com/rhmnaan/legal-ner-putusan-pn-surabaya/"
+             "releases/download/v1.0/model-best.zip")
 COLORS = {k: v[1] for k, v in LABELS.items()}
 
 st.set_page_config(page_title="NER Putusan Pengadilan", page_icon="⚖️", layout="wide")
 
 
 # ------------------------------------------------------------------ util
+def get_model_url():
+    try:
+        return st.secrets["MODEL_URL"]
+    except Exception:
+        return os.environ.get("MODEL_URL", MODEL_URL)
+
+
+@st.cache_resource(show_spinner=False)
+def ensure_model(path):
+    """Kalau folder model belum ada (mis. di Streamlit Cloud), unduh zip dari GitHub Release lalu ekstrak."""
+    if os.path.exists(os.path.join(path, "meta.json")):
+        return True
+    import requests
+    import tempfile
+    import zipfile
+
+    url = get_model_url()
+    target = os.path.dirname(path.rstrip("/\\")) or "."
+    os.makedirs(target, exist_ok=True)
+    info = st.info("Model belum ada di server, mengunduh model dari GitHub Release (±460 MB, sekali saja)...")
+    bar = st.progress(0.0)
+    with requests.get(url, stream=True, timeout=60) as r:
+        r.raise_for_status()
+        total = int(r.headers.get("content-length", 0)) or None
+        done = 0
+        with tempfile.NamedTemporaryFile(suffix=".zip", delete=False) as tmp:
+            for chunk in r.iter_content(chunk_size=4 * 1024 * 1024):
+                tmp.write(chunk)
+                done += len(chunk)
+                if total:
+                    bar.progress(min(done / total, 1.0), text=f"{done / 1e6:.0f} / {total / 1e6:.0f} MB")
+            zip_path = tmp.name
+    info.info("Mengekstrak model...")
+    with zipfile.ZipFile(zip_path) as z:
+        z.extractall(target)  # isi zip: model-best/...
+    os.remove(zip_path)
+    info.empty()
+    bar.empty()
+    return os.path.exists(os.path.join(path, "meta.json"))
+
+
 @st.cache_resource(show_spinner="Memuat model IndoBERT NER...")
 def load_model(path):
     # Streamlit menjalankan script di thread berbeda-beda; GPU (CuPy) terikat per thread
@@ -89,8 +134,14 @@ for k, (arti, warna) in LABELS.items():
 st.sidebar.caption("Model: IndoBERT + spaCy NER (VTCC-NER, SemEval-2023 Task 6) "
                    "dilatih ulang pada 200 putusan PN Surabaya.")
 
-if not os.path.exists(model_path):
-    st.error(f"Model tidak ditemukan di `{model_path}`. Jalankan training dulu (run_modif.ps1 -Langkah 3).")
+try:
+    ok = ensure_model(model_path)
+except Exception as e:
+    ok = False
+    st.error(f"Gagal mengunduh model dari `{get_model_url()}`: {e}")
+if not ok:
+    st.error(f"Model tidak ditemukan di `{model_path}`. Jalankan training dulu (run_modif.ps1 -Langkah 3) "
+             "atau pastikan file model-best.zip sudah diupload ke GitHub Release v1.0.")
     st.stop()
 nlp = load_model(model_path)
 
