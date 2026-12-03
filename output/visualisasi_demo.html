@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<title>Demo NER Putusan PN Surabaya</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:1100px;margin:30px auto;padding:0 20px;color:#222;background:#fafafa}
+h1{margin-bottom:4px} .sub{color:#666;margin-top:0}
+.card{background:#fff;border:1px solid #e3e3e3;border-radius:10px;padding:18px 22px;margin:18px 0}
+.card h3{margin:0 0 6px 0;font-size:16px;color:#444}
+table{border-collapse:collapse;width:100%;font-size:14px} th,td{border:1px solid #ddd;padding:6px 10px;text-align:left}
+th{background:#f0f0f0} .chip{display:inline-block;padding:2px 8px;border-radius:6px;font-weight:600;font-size:12px}
+.bar{height:14px;border-radius:4px;display:inline-block;vertical-align:middle}
+.legend span{margin:3px 6px 3px 0}
+</style></head><body>
+<h1>Demo Named Entity Recognition &mdash; Putusan Pengadilan</h1>
+<p class="sub">Model: IndoBERT + spaCy NER (pipeline VTCC-NER, SemEval-2023 Task 6) dilatih ulang pada dataset
+putusan PN Surabaya. Teks di bawah adalah <b>data dummy</b> (nama &amp; nomor perkara fiktif).</p>
+<div class="card legend"><h3>Keterangan label</h3><span class="chip" style="background:#7aecec">VERN</span> Nomor putusan <span class="chip" style="background:#feca74">DEFN</span> Nama terdakwa <span class="chip" style="background:#ff9561">CRIA</span> Tindak pidana <span class="chip" style="background:#bfeeb7">ARTV</span> Pasal yang dilanggar <span class="chip" style="background:#c887fb">PENA</span> Tuntutan hukuman <span class="chip" style="background:#ff8197">PUNI</span> Putusan hukuman <span class="chip" style="background:#bfe1d9">TIMV</span> Tanggal putusan <span class="chip" style="background:#aa9cfc">JUDP</span> Hakim ketua <span class="chip" style="background:#9cc9cc">JUDG</span> Hakim anggota <span class="chip" style="background:#e4e7d2">REGI</span> Panitera <span class="chip" style="background:#ffeb80">ADVO</span> Penasihat hukum</div>
+<div class="card"><h3>Kepala putusan</h3><h2 style="margin: 0">Kepala putusan</h2>
+
+<div class="entities" style="line-height: 2.5; direction: ltr">PUTUSAN Nomor 
+<mark class="entity" style="background: #7aecec; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;">
+    1234/Pid.B/2026/PN Sby
+    <span style="font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem">VERN</span>
+</mark>
+ DEMI KEADILAN BERDASARKAN KETUHANAN YANG MAHA ESA Pengadilan Negeri Surabaya yang mengadili perkara pidana dengan acara pemeriksaan biasa dalam tingkat pertama menjatuhkan putusan sebagai berikut dalam perkara Terdakwa : Nama lengkap : 
+<mark class="entity" style="background: #feca74; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;">
+    BUDI SANTOSO bin SLAMET
+    <span style="font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem">DEFN</span>
+</mark>
+ ; Tempat lahir : Surabaya ; </div></div><div class="card"><h3>Dakwaan dan pasal</h3><h2 style="margin: 0">Dakwaan dan pasal</h2>
+
+<div class="entities" style="line-height: 2.5; direction: ltr">Menyatakan Terdakwa BUDI SANTOSO bin SLAMET telah terbukti secara sah dan meyakinkan bersalah melakukan tindak pidana 
+<mark class="entity" style="background: #ff9561; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;">
+    pencurian dengan pemberatan
+    <span style="font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem">CRIA</span>
+</mark>
+ sebagaimana diatur dalam 
+<mark class="entity" style="background: #bfeeb7; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;">
+    Pasal 363
+    <span style="font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem">ARTV</span>
+</mark>
+ ayat ( 1 ) ke-4 KUHP ; </div></div><div class="card"><h3>Tuntutan penuntut umum</h3><h2 style="margin: 0">Tuntutan penuntut umum</h2>
+
+<div class="entities" style="line-height: 2.5; direction: ltr">Menjatuhkan pidana terhadap Terdakwa BUDI SANTOSO bin SLAMET dengan 
+<mark class="entity" style="background: #c887fb; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;">
+    pidana penjara selama 2 ( dua ) tahun
+    <span style="font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem">PENA</span>
+</mark>
+ dikurangi selama Terdakwa berada dalam tahanan ; </div></div><div class="card"><h3>Amar putusan</h3><h2 style="margin: 0">Amar putusan</h2>
+
+<div class="entities" style="line-height: 2.5; direction: ltr">MENGADILI : Menyatakan Terdakwa RINA WULANDARI binti HASAN tersebut di atas terbukti bersalah melakukan tindak pidana 
+<mark class="entity" style="background: #ff9561; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;">
+    penipuan
+    <span style="font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem">CRIA</span>
+</mark>
+ sebagaimana dalam 
+<mark class="entity" style="background: #bfeeb7; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;">
+    Pasal 378 KUHP
+    <span style="font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem">ARTV</span>
+</mark>
+ ; Menjatuhkan pidana kepada Terdakwa oleh karena itu dengan 
+<mark class="entity" style="background: #ff8197; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;">
+    pidana penjara selama 1 ( satu ) tahun
+    <span style="font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem">PUNI</span>
+</mark>
+ 6 ( enam ) bulan ; </div></div><div class="card"><h3>Penutup putusan</h3><h2 style="margin: 0">Penutup putusan</h2>
+
+<div class="entities" style="line-height: 2.5; direction: ltr">Demikian diputuskan dalam rapat permusyawaratan Majelis Hakim Pengadilan Negeri Surabaya pada hari Senin tanggal 12 Oktober 2026 oleh 
+<mark class="entity" style="background: #aa9cfc; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;">
+    Agus Pranoto
+    <span style="font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem">JUDP</span>
+</mark>
+ , S.H. , M.H. sebagai Hakim Ketua , 
+<mark class="entity" style="background: #9cc9cc; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;">
+    Dewi Lestari
+    <span style="font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem">JUDG</span>
+</mark>
+ , S.H. dan 
+<mark class="entity" style="background: #9cc9cc; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;">
+    Hendra Kusuma
+    <span style="font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem">JUDG</span>
+</mark>
+ , S.H. masing-masing sebagai Hakim Anggota , dibantu oleh 
+<mark class="entity" style="background: #e4e7d2; padding: 0.45em 0.6em; margin: 0 0.25em; line-height: 1; border-radius: 0.35em;">
+    Siti Rahmawati
+    <span style="font-size: 0.8em; font-weight: bold; line-height: 1; border-radius: 0.35em; vertical-align: middle; margin-left: 0.5rem">REGI</span>
+</mark>
+ , S.H. Panitera Pengganti pada Pengadilan Negeri Surabaya ; </div></div>
+<div class="card"><h3>Jumlah entitas terdeteksi per label</h3><table><tr><td><span class="chip" style="background:#ff9561">CRIA</span> Tindak pidana</td><td><span class="bar" style="width:300px;background:#ff9561"></span> 2</td></tr><tr><td><span class="chip" style="background:#bfeeb7">ARTV</span> Pasal yang dilanggar</td><td><span class="bar" style="width:300px;background:#bfeeb7"></span> 2</td></tr><tr><td><span class="chip" style="background:#9cc9cc">JUDG</span> Hakim anggota</td><td><span class="bar" style="width:300px;background:#9cc9cc"></span> 2</td></tr><tr><td><span class="chip" style="background:#7aecec">VERN</span> Nomor putusan</td><td><span class="bar" style="width:150px;background:#7aecec"></span> 1</td></tr><tr><td><span class="chip" style="background:#feca74">DEFN</span> Nama terdakwa</td><td><span class="bar" style="width:150px;background:#feca74"></span> 1</td></tr><tr><td><span class="chip" style="background:#c887fb">PENA</span> Tuntutan hukuman</td><td><span class="bar" style="width:150px;background:#c887fb"></span> 1</td></tr><tr><td><span class="chip" style="background:#ff8197">PUNI</span> Putusan hukuman</td><td><span class="bar" style="width:150px;background:#ff8197"></span> 1</td></tr><tr><td><span class="chip" style="background:#aa9cfc">JUDP</span> Hakim ketua</td><td><span class="bar" style="width:150px;background:#aa9cfc"></span> 1</td></tr><tr><td><span class="chip" style="background:#e4e7d2">REGI</span> Panitera</td><td><span class="bar" style="width:150px;background:#e4e7d2"></span> 1</td></tr></table></div>
+<div class="card"><h3>Daftar entitas hasil prediksi (12 entitas)</h3>
+<table><tr><th>No</th><th>Bagian</th><th>Teks entitas</th><th>Label</th><th>Arti</th></tr><tr><td>1</td><td>Kepala putusan</td><td>1234/Pid.B/2026/PN Sby</td><td><span class="chip" style="background:#7aecec">VERN</span></td><td>Nomor putusan</td></tr><tr><td>2</td><td>Kepala putusan</td><td>BUDI SANTOSO bin SLAMET</td><td><span class="chip" style="background:#feca74">DEFN</span></td><td>Nama terdakwa</td></tr><tr><td>3</td><td>Dakwaan dan pasal</td><td>pencurian dengan pemberatan</td><td><span class="chip" style="background:#ff9561">CRIA</span></td><td>Tindak pidana</td></tr><tr><td>4</td><td>Dakwaan dan pasal</td><td>Pasal 363</td><td><span class="chip" style="background:#bfeeb7">ARTV</span></td><td>Pasal yang dilanggar</td></tr><tr><td>5</td><td>Tuntutan penuntut umum</td><td>pidana penjara selama 2 ( dua ) tahun</td><td><span class="chip" style="background:#c887fb">PENA</span></td><td>Tuntutan hukuman</td></tr><tr><td>6</td><td>Amar putusan</td><td>penipuan</td><td><span class="chip" style="background:#ff9561">CRIA</span></td><td>Tindak pidana</td></tr><tr><td>7</td><td>Amar putusan</td><td>Pasal 378 KUHP</td><td><span class="chip" style="background:#bfeeb7">ARTV</span></td><td>Pasal yang dilanggar</td></tr><tr><td>8</td><td>Amar putusan</td><td>pidana penjara selama 1 ( satu ) tahun</td><td><span class="chip" style="background:#ff8197">PUNI</span></td><td>Putusan hukuman</td></tr><tr><td>9</td><td>Penutup putusan</td><td>Agus Pranoto</td><td><span class="chip" style="background:#aa9cfc">JUDP</span></td><td>Hakim ketua</td></tr><tr><td>10</td><td>Penutup putusan</td><td>Dewi Lestari</td><td><span class="chip" style="background:#9cc9cc">JUDG</span></td><td>Hakim anggota</td></tr><tr><td>11</td><td>Penutup putusan</td><td>Hendra Kusuma</td><td><span class="chip" style="background:#9cc9cc">JUDG</span></td><td>Hakim anggota</td></tr><tr><td>12</td><td>Penutup putusan</td><td>Siti Rahmawati</td><td><span class="chip" style="background:#e4e7d2">REGI</span></td><td>Panitera</td></tr></table></div>
+</body></html>

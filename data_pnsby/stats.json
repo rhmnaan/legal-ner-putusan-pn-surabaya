@@ -1,0 +1,120 @@
+{
+  "sebelum": {
+    "jumlah_putusan": 200,
+    "jumlah_token": 1969665,
+    "entitas_per_label": {
+      "DEFN": 9484,
+      "VERN": 1390,
+      "ARTV": 706,
+      "CRIA": 683,
+      "JUDG": 476,
+      "JUDP": 280,
+      "REGI": 266,
+      "TIMV": 133,
+      "PUNI": 75,
+      "PENA": 67,
+      "ADVO": 17
+    }
+  },
+  "sesudah_pembersihan": {
+    "jumlah_token": 1476481,
+    "token_noise_dibuang": 493184,
+    "entitas_per_label": {
+      "VERN": 1390,
+      "DEFN": 1099,
+      "ARTV": 706,
+      "JUDG": 476,
+      "CRIA": 334,
+      "JUDP": 280,
+      "REGI": 266,
+      "TIMV": 133,
+      "PUNI": 75,
+      "PENA": 67,
+      "ADVO": 17
+    }
+  },
+  "split": {
+    "train": {
+      "jumlah_putusan": 160,
+      "potongan_total": 11025,
+      "potongan_berentitas": 2373,
+      "potongan_tanpa_entitas_dipakai": 1186,
+      "jumlah_contoh_disimpan": 3559,
+      "entitas_per_label": {
+        "VERN": 1007,
+        "DEFN": 704,
+        "ARTV": 554,
+        "JUDG": 377,
+        "CRIA": 268,
+        "JUDP": 217,
+        "REGI": 205,
+        "TIMV": 105,
+        "PUNI": 62,
+        "PENA": 51,
+        "ADVO": 11
+      }
+    },
+    "dev": {
+      "jumlah_putusan": 20,
+      "potongan_total": 1255,
+      "potongan_berentitas": 401,
+      "potongan_tanpa_entitas_dipakai": 200,
+      "jumlah_contoh_disimpan": 601,
+      "entitas_per_label": {
+        "DEFN": 329,
+        "VERN": 160,
+        "ARTV": 74,
+        "JUDG": 43,
+        "CRIA": 41,
+        "JUDP": 31,
+        "REGI": 30,
+        "TIMV": 17,
+        "PENA": 9,
+        "PUNI": 6,
+        "ADVO": 3
+      }
+    },
+    "test": {
+      "jumlah_putusan": 20,
+      "potongan_total": 1405,
+      "potongan_berentitas": 363,
+      "potongan_tanpa_entitas_dipakai": 181,
+      "jumlah_contoh_disimpan": 544,
+      "entitas_per_label": {
+        "VERN": 223,
+        "ARTV": 78,
+        "DEFN": 66,
+        "JUDG": 56,
+        "JUDP": 32,
+        "REGI": 31,
+        "CRIA": 25,
+        "TIMV": 11,
+        "PENA": 7,
+        "PUNI": 7,
+        "ADVO": 3
+      }
+    }
+  },
+  "id_putusan_test": [
+    "60",
+    "56",
+    "24",
+    "8",
+    "9",
+    "109",
+    "152",
+    "23",
+    "140",
+    "174",
+    "27",
+    "189",
+    "36",
+    "58",
+    "63",
+    "71",
+    "190",
+    "7",
+    "29",
+    "164"
+  ]
+}

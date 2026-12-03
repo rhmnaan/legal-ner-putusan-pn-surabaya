@@ -1,0 +1,13 @@
+# environment Python (besar, dibuat ulang dengan pip install)
+venv/
+venv_modif/
+__pycache__/
+*.pyc
+
+# model hasil training (±480 MB, melebihi batas GitHub 100 MB)
+output/*/model-best/
+output/*/model-last/
+
+# file lokal
+.claude/
+data_pnsby_log.txt
